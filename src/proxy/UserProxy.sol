@@ -6,7 +6,7 @@ import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Ini
 
 import {Errors} from "@src/libraries/Errors.sol";
 
-contract UserProxy is Initializable, OwnableUpgradeable {
+contract Vault is Initializable, OwnableUpgradeable {
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() {
         _disableInitializers();
