@@ -1,19 +1,21 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.24;
 
-import "../src/Size.sol";
-import "forge-std/Script.sol";
+import {Logger} from "@script/Logger.sol";
+import {Size} from "@src/Size.sol";
+import {RepayParams} from "@src/libraries/fixed/actions/Repay.sol";
+import {Script} from "forge-std/Script.sol";
+import {console2 as console} from "forge-std/console2.sol";
 
-contract RepayScript is Script {
+contract RepayScript is Script, Logger {
     function run() external {
-        console.log("REPAY...");
+        console.log("Repay...");
 
         uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
         address sizeContractAddress = vm.envAddress("SIZE_CONTRACT_ADDRESS");
         Size sizeContract = Size(sizeContractAddress);
 
-        /// RepayParams struct
-        RepayParams memory params = RepayParams({loanId: 0});
+        RepayParams memory params = RepayParams({debtPositionId: 0});
 
         vm.startBroadcast(deployerPrivateKey);
         sizeContract.repay(params);
