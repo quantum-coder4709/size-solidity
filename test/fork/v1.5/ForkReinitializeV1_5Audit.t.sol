@@ -20,7 +20,7 @@ import {SellCreditMarketParams} from "@src/libraries/actions/SellCreditMarket.so
 import {ForkReinitializeV1_5Test} from "@test/fork/v1.5/ForkReinitializeV1_5.t.sol";
 
 /// @notice Tests added by 0xAlix2
-contract ForkReinitializeV1_5TestAudit is ForkReinitializeV1_5Test {
+contract ForkReinitializeV1_5AuditTest is ForkReinitializeV1_5Test {
     using EnumerableMap for EnumerableMap.AddressToUintMap;
 
     IERC20Metadata internal USDC;
@@ -292,7 +292,7 @@ contract ForkReinitializeV1_5TestAudit is ForkReinitializeV1_5Test {
         sizeFactory = _deploySizeFactory(owner);
         _deployNewBorrowAToken();
 
-        IERC20Metadata USDC = sizeWethUsdc.data().underlyingBorrowToken;
+        USDC = sizeWethUsdc.data().underlyingBorrowToken;
         IAToken aUSDC = IAToken(sizeWethUsdc.data().variablePool.getReserveData(address(USDC)).aTokenAddress);
 
         address aUSDC_holder = 0x4E32E08f3d8d1cAb474A489B4E31f8D3FD627abf;
