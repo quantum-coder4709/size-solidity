@@ -1,77 +1,81 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.23;
 
-import {LoanStatus} from "@src/libraries/LoanLibrary.sol";
-import {
-    InitializeDataParams,
-    InitializeFeeConfigParams,
-    InitializeOracleParams,
-    InitializeRiskConfigParams
-} from "@src/libraries/actions/Initialize.sol";
-
 /// @title Events
 /// @custom:security-contact security@size.credit
 /// @author Size (https://size.credit/)
 library Events {
     // actions
 
-    event Initialize(
-        InitializeFeeConfigParams f, InitializeRiskConfigParams r, InitializeOracleParams o, InitializeDataParams d
-    );
-    event ReinitializeV1_5(
-        address indexed borrowATokenV1_5,
-        uint256 oldTotalSupply,
-        uint256 oldScaledTotalSupply,
-        uint256 totalSupply,
-        uint256 scaledTotalSupply
-    );
-    event Deposit(address indexed token, address indexed to, uint256 amount);
-    event Withdraw(address indexed token, address indexed to, uint256 amount);
-    event UpdateConfig(string indexed key, uint256 value);
-    event VariablePoolBorrowRateUpdated(uint128 indexed oldBorrowRate, uint128 indexed newBorrowRate);
+    event Initialize(address indexed sender);
+    event Deposit(address indexed sender, address indexed token, address indexed to, uint256 amount);
+    event Withdraw(address indexed sender, address indexed token, address indexed to, uint256 amount);
+    event UpdateConfig(address indexed sender, string indexed key, uint256 value);
+    event VariablePoolBorrowRateUpdated(address indexed sender, uint128 oldBorrowRate, uint128 newBorrowRate);
     event SellCreditMarket(
+        address indexed borrower,
         address indexed lender,
         uint256 indexed creditPositionId,
-        uint256 indexed tenor,
         uint256 amount,
-        uint256 dueDate,
+        uint256 tenor,
+        uint256 deadline,
+        uint256 maxAPR,
         bool exactAmountIn
     );
     event SellCreditLimit(
-        uint256 indexed maxDueDate,
+        address indexed sender,
+        uint256 maxDueDate,
         uint256[] curveRelativeTimeTenors,
         int256[] curveRelativeTimeAprs,
         uint256[] curveRelativeTimeMarketRateMultipliers
     );
     event BuyCreditMarket(
+        address indexed lender,
         address indexed borrower,
         uint256 indexed creditPositionId,
-        uint256 indexed tenor,
         uint256 amount,
+        uint256 tenor,
+        uint256 deadline,
+        uint256 minAPR,
         bool exactAmountIn
     );
     event BuyCreditLimit(
-        uint256 indexed maxDueDate,
+        address indexed sender,
+        uint256 maxDueDate,
         uint256[] curveRelativeTimeTenors,
         int256[] curveRelativeTimeAprs,
         uint256[] curveRelativeTimeMarketRateMultipliers
     );
-    event Repay(uint256 indexed debtPositionId);
-    event Claim(uint256 indexed creditPositionId, uint256 indexed debtPositionId);
+    event Repay(address indexed sender, uint256 indexed debtPositionId, address indexed borrower);
+    event Claim(address indexed sender, uint256 indexed creditPositionId);
     event Liquidate(
-        uint256 indexed debtPositionId, uint256 minimumCollateralProfit, uint256 collateralRatio, LoanStatus loanStatus
+        address indexed sender,
+        uint256 indexed debtPositionId,
+        uint256 minimumCollateralProfit,
+        uint256 deadline,
+        uint256 collateralRatio,
+        uint8 loanStatus
     );
-    event SelfLiquidate(uint256 indexed creditPositionId);
+    event SelfLiquidate(address indexed sender, uint256 indexed creditPositionId);
     event LiquidateWithReplacement(
-        uint256 indexed debtPositionId, address indexed borrower, uint256 minimumCollateralProfit
+        address indexed sender,
+        uint256 indexed debtPositionId,
+        address indexed borrower,
+        uint256 minimumCollateralProfit,
+        uint256 deadline,
+        uint256 minAPR
     );
     event Compensate(
-        uint256 indexed creditPositionWithDebtToRepayId, uint256 indexed creditPositionToCompensateId, uint256 amount
+        address indexed sender,
+        uint256 indexed creditPositionWithDebtToRepayId,
+        uint256 indexed creditPositionToCompensateId,
+        uint256 amount
     );
     event SetUserConfiguration(
-        uint256 indexed openingLimitBorrowCR,
-        bool indexed allCreditPositionsForSaleDisabled,
-        bool indexed creditPositionIdsForSale,
+        address indexed sender,
+        uint256 openingLimitBorrowCR,
+        bool allCreditPositionsForSaleDisabled,
+        bool creditPositionIdsForSale,
         uint256[] creditPositionIds
     );
 
